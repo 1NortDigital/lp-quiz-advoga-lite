@@ -201,7 +201,7 @@ const CONFIG = {
   // >>> TROCAR pelo número real do 1Nort Advoga (formato internacional, só dígitos) <<<
   whatsapp: {
     number: "5521983346987",   // 1Nort Advoga
-    msg: "Fala time da 1Nort! Fiz o diagnóstico do meu escritório e quero bater um papo.",
+    msg: "Preenchi o diagnóstico...",
     autoRedirect: true,
     redirectDelayMs: 1100
   },
@@ -582,6 +582,16 @@ const CONFIG = {
       linhas.push('');
       linhas.push('📋 Meu diagnóstico:');
       linhas.push(diag.join('\n'));
+    }
+    const utmLinhas = [];
+    if(utms.utm_source)   utmLinhas.push('• source: '   + utms.utm_source);
+    if(utms.utm_medium)   utmLinhas.push('• medium: '   + utms.utm_medium);
+    if(utms.utm_campaign) utmLinhas.push('• campaign: ' + utms.utm_campaign);
+    if(utms.utm_content)  utmLinhas.push('• content: '  + utms.utm_content);
+    if(utmLinhas.length){
+      linhas.push('');
+      linhas.push('🔗 Origem:');
+      linhas.push(utmLinhas.join('\n'));
     }
     linhas.push('');
     linhas.push('🚀');
